@@ -1,0 +1,35 @@
+.gitignore
+  s_3f96b24853566e::t_c7cf2bfaf072d8 1-6
+LICENSE
+  s_3f96b24853566e::t_312cb02a8c2e89 1-21
+README.md
+  s_3f96b24853566e::t_1d22eeb4741e73 1-165
+assets/icon.svg
+  s_3f96b24853566e::t_e2865b9032cc17 1-10
+mcp.json
+  s_3f96b24853566e::t_125ee96592d242 1-18
+plugin.json
+  s_3f96b24853566e::t_d38edfa6f101d5 1-23
+skills/flowsery/SKILL.md
+  s_3f96b24853566e::t_60636ed6f948d3 1-222
+skills/flowsery/references/reports.md
+  s_3f96b24853566e::t_a0c07a34b079e0 1-68
+skills/flowsery/references/writes.md
+  s_3f96b24853566e::t_ea195121b35633 1-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "71398704f23ba2b04af6be52d1fd5c4d8e4028f1",
+  "prompts": {},
+  "sessions": {
+    "s_3f96b24853566e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6333ea93-14c4-4661-870b-da2d0b4baed5",
+        "model": "unknown"
+      },
+      "human_author": "Taras Shynkarenko <taras.shinkarenko@gmail.com>"
+    }
+  }
+}
