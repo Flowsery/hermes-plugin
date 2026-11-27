@@ -1,17 +1,8 @@
 ---
 name: flowsery
-description: >
-  Answer web analytics questions and find what is broken on the user's websites through the
-  Flowsery MCP tools (Flowsery Analytics, privacy-first web analytics). Covers visitors,
-  sessions, bounce rate, pages, landing pages, referrers, channels, UTM campaigns, countries,
-  devices, browsers, goals, conversion rate and revenue attribution, live visitors, single
-  visitor journeys, and the bugs, broken flows and UX problems Flowsery's AI found in session
-  recordings. Use this skill WHENEVER the user asks how their site is doing, where traffic comes
-  from, what converts, how much revenue a source brought, how many people are on the site right
-  now, what broke this week, why signups dropped, or wants to record a goal or payment or mark an
-  issue fixed. Trigger it even for short asks like "traffic this week?", "top pages", "is
-  checkout broken?", "how did the launch do" or "where do paying customers come from".
-last-updated: 2026-11-16
+description: Answer web analytics questions and find what is broken on the user's websites through the Flowsery MCP tools (Flowsery Analytics, privacy-first web analytics). Covers visitors, sessions, bounce rate, pages, landing pages, referrers, channels, UTM campaigns, countries, devices, browsers, goals, conversion rate and revenue attribution, live visitors, single visitor journeys, and the bugs, broken flows and UX problems Flowsery's AI found in session recordings. Use this skill WHENEVER the user asks how their site is doing, where traffic comes from, what converts, how much revenue a source brought, how many people are on the site right now, what broke this week, why signups dropped, or wants to record a goal or payment or mark an issue fixed. Trigger it even for short asks like "traffic this week?", "top pages", "is checkout broken?", "how did the launch do" or "where do paying customers come from".
+metadata:
+  last-updated: 2026-11-16
 ---
 
 # Flowsery
