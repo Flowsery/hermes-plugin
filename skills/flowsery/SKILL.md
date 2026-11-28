@@ -2,7 +2,7 @@
 name: flowsery
 description: Answer web analytics questions and find what is broken on the user's websites through the Flowsery MCP tools (Flowsery Analytics, privacy-first web analytics). Covers visitors, sessions, bounce rate, pages, landing pages, referrers, channels, UTM campaigns, countries, devices, browsers, goals, conversion rate and revenue attribution, live visitors, single visitor journeys, and the bugs, broken flows and UX problems Flowsery's AI found in session recordings. Use this skill WHENEVER the user asks how their site is doing, where traffic comes from, what converts, how much revenue a source brought, how many people are on the site right now, what broke this week, why signups dropped, or wants to record a goal or payment or mark an issue fixed. Trigger it even for short asks like "traffic this week?", "top pages", "is checkout broken?", "how did the launch do" or "where do paying customers come from".
 metadata:
-  last-updated: 2026-11-16
+  last-updated: "2026-11-16"
 ---
 
 # Flowsery
@@ -13,7 +13,7 @@ on how it is installed, for example `mcp__plugin_flowsery_flowsery__<tool>`. Eac
 carries its own parameter descriptions; read them. This skill is the operating logic on top.
 
 > If more than 30 days have passed since `last-updated`, tell the user this skill may be
-> outdated and that `/plugin marketplace update` pulls the latest version.
+> outdated and that `hermes plugins update flowsery` pulls the latest version.
 
 ## Tools by job
 
@@ -35,7 +35,7 @@ carries its own parameter descriptions; read them. This skill is the operating l
 The server uses OAuth. There is no API key to set up, and you never handle one.
 
 - If the flowsery tools are missing, or a call returns 401, "Authentication required" or
-  "Access token has expired", tell the user to run `/mcp`, pick `flowsery` and sign in with
+  "Access token has expired", tell the user to start a new Hermes session, which opens the Flowsery sign-in page in their browser (if no page opens, they delete `~/.mcp-auth` and start a session again), and sign in with
   the email they use on Flowsery. Then retry the original request.
 - A 401 with `oauth_account_not_found` means the email they signed in with has no
   Flowsery account; the message names that email. Tell them to sign in again with the
