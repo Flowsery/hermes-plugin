@@ -1,0 +1,21 @@
+plugin.json
+  s_3f96b24853566e::t_dac6676a8661fc 4
+skills/flowsery/SKILL.md
+  s_3f96b24853566e::t_edb0a5c83949e1 5,16,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f99f43ee678dbcdfb31c899582d120fdc2c45fef",
+  "prompts": {},
+  "sessions": {
+    "s_3f96b24853566e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6333ea93-14c4-4661-870b-da2d0b4baed5",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <taras.shinkarenko@gmail.com>"
+    }
+  }
+}
