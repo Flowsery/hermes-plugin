@@ -1,0 +1,31 @@
+plugin.json
+  s_503a074ff52fa7::t_79a7bd68cda068 4
+skills/flowsery/SKILL.md
+  s_503a074ff52fa7::t_c99a808d1c1261 5
+skills/flowsery/references/writes.md
+  s_08385652aa5102::t_184fb5b7be9544 48
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "38754a2144b688c72507a2aea25e4459509bc53f",
+  "prompts": {},
+  "sessions": {
+    "s_08385652aa5102": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "aa465e24-f233-404a-bcdb-a9025564a9c4",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    },
+    "s_503a074ff52fa7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ccc558f7-ac40-497a-a316-9abb6e2d85f8",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Taras Shynkarenko <contact@tarasshynkarenko.com>"
+    }
+  }
+}
