@@ -41,7 +41,7 @@ Start a new session. The first time the server starts, your browser opens the Fl
 The package is `plugin.json`, `mcp.json` and the skill in `skills/flowsery/`. It ships no code of its own. Before you install, know that:
 
 - `mcp.json` runs the pinned `mcp-remote@0.1.49` through `npx`, which downloads it from npm on first use. It opens a local callback port for the sign-in and stores the OAuth tokens in `~/.mcp-auth`.
-- Every tool call goes to `mcp.flowsery.com` and acts on your Flowsery account, with your own role in each workspace. The server decides the tool set at runtime, so the pinned commit doesn't cover it.
+- Every tool call goes to `mcp.flowsery.com` and acts on the Flowsery accounts you belong to, with your own role in each. The server decides the tool set at runtime, so the pinned commit doesn't cover it.
 - `plugin.json` marks the server `untrusted`. Hermes asks before every tool the server doesn't mark read-only (tracking or deleting goals and payments, and changing an issue's status), and refuses those tools in cron and other unattended runs.
 - `track_goal` records an event in your analytics, and `delete_goals` removes goal events for good.
 - The package sends no telemetry.
@@ -75,11 +75,11 @@ Put `FLOWSERY_API_KEY=...` in `~/.hermes/.env`. The key works like a password fo
 
 28 tools. Every report takes a date range, a timezone and filters on country, region, city, device, browser, OS, page, hostname, referrer, channel and UTM parameters.
 
-### Workspaces and websites
+### Accounts and websites
 
 | Tool | What it does | Changes data |
 | --- | --- | --- |
-| `list_workspaces` | List the workspaces the sign-in can act in; pass an id as `workspaceId` to any other tool | No |
+| `list_workspaces` | List the accounts the sign-in can act in; pass an account's id as `workspaceId` to any other tool | No |
 | `list_websites` | List the websites the token can read, with domain, timezone, currency and KPI goal. Call it first | No |
 | `get_metadata` | One website's settings: domain, timezone, currency, KPI goal, logo and colors | No |
 
@@ -130,10 +130,10 @@ Put `FLOWSERY_API_KEY=...` in `~/.hermes/.env`. The key works like a password fo
 
 ## Roles, permissions and safety
 
-- Every call runs with the signed-in member's role in the workspace. Reads need `workspace.read`; tracking or deleting goals and payments and changing an issue's status need `flowsery.write`, which Admin and Editor hold.
+- Every call runs with the signed-in member's role in the account. Reads need `workspace.read`; tracking or deleting goals and payments and changing an issue's status need `flowsery.write`, which Admin and Editor hold.
 - Read-only tools carry `readOnlyHint`. Only `track_goal`, `delete_goals`, `track_payment`, `delete_payments` and `update_issue_status` change anything. `plugin.json` marks the server `untrusted`, so Hermes asks before each of those five and refuses them in cron and other unattended runs. Payment tools change analytics records only; they never charge, refund or touch a payment provider.
 - Visitor tools return the analytics of your own websites. `get_realtime_map` rounds coordinates to 0.1 degrees, and no tool returns IP addresses or billing details.
-- A website key (`flow_`) reaches one website; a workspace token (`flow_ws_`) or an OAuth sign-in reaches every website in the workspace.
+- A website key (`flow_`) reaches one website; an API token (`flow_ws_`) reaches every website in one account, and an OAuth sign-in reaches every website in every account you belong to.
 
 ## FAQ
 
@@ -147,7 +147,7 @@ It sees what your Flowsery dashboard shows for your own websites: approximate lo
 Five tools write: `track_goal`, `delete_goals`, `track_payment`, `delete_payments` and `update_issue_status`. Everything else is read-only, and Hermes asks before each write.
 
 **Does it work with several websites?**
-Yes. Call `list_websites` and pass a `websiteId` or `domain` to the report tools.
+Yes. Call `list_websites` and pass a `websiteId` or `domain` to the report tools. If the website is in an account that is not your default one, pass that account's `workspaceId` too.
 
 **Can I use Flowsery outside Hermes?**
 Yes. Claude Code installs [Flowsery/claude-plugin](https://github.com/Flowsery/claude-plugin). Claude Desktop, ChatGPT, Cursor, Windsurf, VS Code, Codex and Gemini CLI connect to the same server at `https://mcp.flowsery.com/mcp`. The setup for each is in [Flowsery/agent](https://github.com/Flowsery/agent#setup-by-client).
